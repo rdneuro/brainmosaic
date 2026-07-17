@@ -1,0 +1,41 @@
+name: brainmosaic
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy>=1.23
+  - scipy>=1.9
+  - scikit-learn>=1.2
+  - matplotlib>=3.6
+  - seaborn>=0.12
+  - networkx>=3.0
+  - rich>=13.0
+  # --- optional, uncomment per workstation ---
+  # - pytorch>=2.0
+  # - cupy>=12.0
+  # - jax>=0.4
+  # - pymc>=5.10
+  # - arviz>=0.17
+  # - nutpie>=0.13
+  # - numpyro>=0.13
+  # - blackjax>=1.1
+  # - nibabel>=5.0
+  # - scikit-image>=0.21
+  # - trimesh>=4.0
+  # - nilearn>=0.12
+  # - potpourri3d
+  # - pot>=0.9
+  # - hdbscan>=0.8
+  # - leidenalg>=0.10
+  # - python-igraph>=0.11
+  # - pyvista>=0.43
+  # - optuna>=3.5
+  - pip
+  - pip:
+      - lapy>=1.0
+      # - brainsmash>=0.11
+      # - eigenstrapping>=0.1
+      # - scikit-fda>=0.9
+      # - multipers>=2.0
+      # - neuroHarmonize>=2.4
+      - -e .

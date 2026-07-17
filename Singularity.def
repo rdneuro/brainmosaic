@@ -1,0 +1,31 @@
+Bootstrap: docker
+From: mambaorg/micromamba:1.5-jammy
+
+%labels
+    Maintainer Rodrigo Debona
+    Application brainmosaic
+    Version 0.0.1
+
+%files
+    . /opt/brainmosaic
+
+%post
+    set -eux
+    micromamba install -y -n base -c conda-forge \
+        python=3.10 numpy scipy scikit-learn matplotlib seaborn networkx rich \
+        pymc arviz nutpie numpyro nibabel pyvista potpourri3d hdbscan scikit-image trimesh nilearn \
+        leidenalg python-igraph pot optuna
+    micromamba run -n base pip install --no-cache-dir \
+        lapy scikit-fda brainsmash eigenstrapping multipers neuroHarmonize
+    micromamba run -n base pip install --no-cache-dir /opt/brainmosaic
+    micromamba clean -a -y
+
+%environment
+    export PYTHONNOUSERSITE=1
+    export MPLBACKEND=Agg
+
+%runscript
+    exec micromamba run -n base python "$@"
+
+%test
+    micromamba run -n base python -c "import brainmosaic; print('brainmosaic', brainmosaic.__version__)"

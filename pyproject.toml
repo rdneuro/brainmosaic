@@ -1,0 +1,97 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brainmosaic"
+version = "0.0.1"
+description = "Spectral mesh parcellation, HKS/WKS fusion, and spatially-aware partition inference for brain surfaces"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Rodrigo Debona", email = "rdneuro@example.org" },
+]
+keywords = [
+    "neuroimaging", "Laplace-Beltrami", "heat kernel signature",
+    "wave kernel signature", "ddCRP", "parcellation", "hippocampus",
+    "spatial statistics", "eigenstrapping", "spectral geometry",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+# Core dependencies: the CPU reference path runs with only these.
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "scikit-learn>=1.2",
+    "matplotlib>=3.6",
+    "seaborn>=0.12",
+    "networkx>=3.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+# GPU / accelerated numerical backends.
+torch = ["torch>=2.0"]
+cupy = ["cupy-cuda12x>=12.0"]
+jax = ["jax>=0.4", "jaxlib>=0.4"]
+
+# Bayesian samplers (all analyses use 6000 draws / 2000 tunes).
+bayes = ["pymc>=5.10", "arviz>=0.17", "nutpie>=0.13", "numpyro>=0.13", "blackjax>=1.1"]
+
+# Neuroimaging I/O and surface geometry.
+neuro = ["nibabel>=5.0", "potpourri3d>=1.0", "lapy>=1.0", "scikit-image>=0.21", "trimesh>=4.0", "nilearn>=0.10"]
+
+# Spatial null models and functional-data tooling.
+spatial = ["brainsmash>=0.11", "eigenstrapping>=0.1", "scikit-fda>=0.9", "neuroHarmonize>=2.4"]
+
+# Stage-3 cross-checks (topology / optimal transport) and extra clustering.
+extras = ["POT>=0.9", "multipers>=2.0", "hdbscan>=0.8", "leidenalg>=0.10", "python-igraph>=0.11"]
+
+# Data-driven hyperparameter optimisation backends (pick one).
+tuning = ["optuna>=3.5", "hyperopt>=0.2.7", "botorch>=0.10", "ax-platform>=0.4"]
+
+# 3D publication rendering.
+viz = ["pyvista>=0.43"]
+
+# Development.
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "black>=23.0", "ruff>=0.1"]
+
+# Everything (convenience meta-extra; GPU backends still picked per-platform).
+all = [
+    "pymc>=5.10", "arviz>=0.17", "nutpie>=0.13", "numpyro>=0.13", "blackjax>=1.1",
+    "nibabel>=5.0", "potpourri3d>=1.0", "lapy>=1.0", "scikit-image>=0.21", "trimesh>=4.0", "nilearn>=0.10",
+    "brainsmash>=0.11", "eigenstrapping>=0.1", "scikit-fda>=0.9",
+    "POT>=0.9", "multipers>=2.0", "hdbscan>=0.8", "leidenalg>=0.10",
+    "python-igraph>=0.11", "pyvista>=0.43",
+    "optuna>=3.5", "hyperopt>=0.2.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/rdneuro/brainmosaic"
+Repository = "https://github.com/rdneuro/brainmosaic"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+brainmosaic = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.black]
+line-length = 95
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 95
+target-version = "py310"

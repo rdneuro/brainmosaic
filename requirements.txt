@@ -1,0 +1,19 @@
+# Core (CPU reference path). The library imports and runs end-to-end with these.
+numpy>=1.23
+scipy>=1.9
+scikit-learn>=1.2
+matplotlib>=3.6
+seaborn>=0.12
+networkx>=3.0
+rich>=13.0
+
+# --- Optional accelerators / backends (install as needed) -----------------
+# torch>=2.0                 # GPU numerical backend
+# cupy-cuda12x>=12.0         # GPU numerical backend (CUDA 12.x)
+# jax>=0.4 ; jaxlib>=0.4     # XLA backend
+# pymc>=5.10 ; arviz>=0.17 ; nutpie>=0.13 ; numpyro>=0.13 ; blackjax>=1.1
+# nibabel>=5.0 ; potpourri3d>=1.0 ; lapy>=1.0 ; scikit-image>=0.21 ; trimesh>=4.0 ; nilearn>=0.12
+# brainsmash>=0.11 ; eigenstrapping>=0.1 ; scikit-fda>=0.9 ; neuroHarmonize>=2.4
+# POT>=0.9 ; multipers>=2.0 ; hdbscan>=0.8 ; leidenalg>=0.10 ; python-igraph>=0.11
+# pyvista>=0.43
+# optuna>=3.5 ; hyperopt>=0.2.7 ; botorch>=0.10  # data-driven ddCRP autotuning
